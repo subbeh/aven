@@ -547,13 +547,12 @@ impl Model {
         for state in &states[1..] {
             assert_eq!(state, &states[0], "survivors diverged after drain");
         }
-        for x in 0..self.devices.len() {
-            let Some(removal) = &self.devices[x].removed else {
+        for (x, device) in self.devices.iter().enumerate() {
+            let Some(removal) = &device.removed else {
                 continue;
             };
             assert!(removal.confirmed, "removal of device {x} never took effect");
-            assert!(!reference.has_device(self.devices[x].id));
-            let device = &self.devices[x];
+            assert!(!reference.has_device(device.id));
             assert!(
                 client
                     .round(&device.store, &device.db, &blobs(&device.db))
